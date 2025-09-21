@@ -1,0 +1,166 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Схема данных",
+  "type": "object",
+  "properties": {
+    "ip": {
+      "description": "IP-адрес.",
+      "type": "string",
+      "format": "ipv4"
+    },
+    "port": {
+      "description": "Номер порта.",
+      "type": "integer"
+    },
+    "protocol": {
+      "description": "Используемый протокол.",
+      "type": "string"
+    },
+    "ssl/tls": {
+      "description": "Указывает, используется ли SSL/TLS шифрование.",
+      "type": "boolean"
+    },
+    "used_probes": {
+      "description": "Информация об использованных пробах.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "scan_tries": {
+      "description": "Количество попыток сканирования.",
+      "type": "integer"
+    },
+    "sended_probes": {
+      "description": "Количество отправленных проб.",
+      "type": "integer"
+    },
+    "banners": {
+      "type": "object",
+      "properties": {
+        "info": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "boolean"
+        ]
+      }
+    },
+    "products": {
+      "anyOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "probe": {
+                "type": "string"
+              },
+              "service": {
+                "type": "string"
+              },
+              "regex": {
+                "type": "string"
+              },
+              "softmatch": {
+                "type": "boolean"
+              },
+              "vendorproductname": {
+                "type": "string"
+              },
+              "info": {
+                "type": "string"
+              },
+              "os": {
+                "type": "string"
+              },
+              "devicetype": {
+                "type": "string"
+              },
+              "cpe": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "version": {
+                "type": "string"
+              },
+              "hostname": {
+                "type": "string"
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "probe",
+              "regex",
+              "service",
+              "softmatch"
+            ]
+          }
+        }
+      ]
+    },
+    "timestamp": {
+      "description": "Временная метка.",
+      "type": "integer"
+    },
+    "total_time_spent": {
+      "description": "Общее время.",
+      "type": "string"
+    },
+    "hex_banners": {
+      "description": "Баннеры в шестнадцатеричном формате.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "banners_hashes": {
+      "description": "Хеши баннеров.",
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "md5": {
+            "type": "string"
+          },
+          "sha256": {
+            "type": "string"
+          },
+          "simhash": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "md5",
+          "sha256",
+          "simhash"
+        ]
+      }
+    }
+  },
+  "required": [
+    "ip",
+    "port",
+    "protocol",
+    "ssl/tls",
+    "used_probes",
+    "scan_tries",
+    "sended_probes",
+    "banners",
+    "products",
+    "timestamp",
+    "total_time_spent",
+    "hex_banners",
+    "banners_hashes"
+  ]
+}

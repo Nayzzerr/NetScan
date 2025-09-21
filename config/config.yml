@@ -1,0 +1,13 @@
+input_file:
+  path: "./ruudp2025-05-20-09-54.res/ruudp2025-05-20-09-54.res"
+
+clickhouse:
+  host: "localhost"
+  port: 9000
+  database: "network_scans"
+  user: "default"
+  password: "12345"
+
+app:
+  batch_size: 10000
+  worker_count: 6
