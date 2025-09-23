@@ -3,7 +3,6 @@ services:
     image: clickhouse/clickhouse-server:latest
     container_name: clickhouse-server
     ports:
-      - "8123:8123"
       - "9000:9000"
     volumes:
       - ./init:/docker-entrypoint-initdb.d
@@ -12,11 +11,6 @@ services:
       - CLICKHOUSE_USER=default
       - CLICKHOUSE_PASSWORD=12345
       - CLICKHOUSE_DB=network_scans
-    ulimits:
-      nofile:
-        soft: 262144
-        hard: 262144
-    restart: always
 
 volumes:
   clickhouse-data:
