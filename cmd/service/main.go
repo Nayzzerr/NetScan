@@ -16,7 +16,11 @@ func main() {
 	flag.Parse()
 
 	log := slog.New(slog.NewJSONHandler(os.Stdout, nil))
-	cfg := config.MustLoad(configPath)
+	cfg, err := config.Load(configPath)
+	if err != nil {
+		log.Error("failed to load configuration", "error", err)
+		os.Exit(1)
+	}
 	repo := repository.NewClickHouseRepo(cfg.ClickHouse)
 
 	application := app.New(

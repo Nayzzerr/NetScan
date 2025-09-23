@@ -1,7 +1,7 @@
 package config
 
 import (
-	"log"
+	"fmt"
 	"os"
 
 	"gopkg.in/yaml.v3"
@@ -27,27 +27,27 @@ type Config struct {
 	App        AppConfig        `yaml:"app"`
 }
 
-func MustLoad(configPath string) *Config {
+func Load(configPath string) (*Config, error) {
 	if _, err := os.Stat(configPath); os.IsNotExist(err) {
-		log.Fatalf("config file does not exist at path: %s", configPath)
+		return nil, fmt.Errorf("config file does not exist at path: %s", configPath)
 	}
 
 	configFile, err := os.ReadFile(configPath)
 	if err != nil {
-		log.Fatalf("failed to read config file at %s: %v", configPath, err)
+		return nil, fmt.Errorf("failed to read config file at %s: %w", configPath, err)
 	}
 
 	var cfg Config
 	if err := yaml.Unmarshal(configFile, &cfg); err != nil {
-		log.Fatalf("failed to parse config file: %v", err)
+		return nil, fmt.Errorf("failed to parse config file: %w", err)
 	}
 
 	if cfg.App.BatchSize <= 0 {
-		log.Fatalf("invalid configuration: batch_size must be a positive integer, but got %d", cfg.App.BatchSize)
+		return nil, fmt.Errorf("invalid configuration: batch_size must be a positive integer, but got %d", cfg.App.BatchSize)
 	}
 	if cfg.App.WorkerCount <= 0 {
-		log.Fatalf("invalid configuration: worker_count must be a positive integer, but got %d", cfg.App.WorkerCount)
+		return nil, fmt.Errorf("invalid configuration: worker_count must be a positive integer, but got %d", cfg.App.WorkerCount)
 	}
 
-	return &cfg
+	return &cfg, nil
 }
